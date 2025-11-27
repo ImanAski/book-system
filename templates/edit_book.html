@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Book</h2>
+<form action="{{ url_for('edit_book', book_id=book.book_id) }}" method="post">
+  <div class="mb-3">
+    <label for="title" class="form-label">Title</label>
+    <input type="text" class="form-control" id="title" name="title" value="{{ book.title }}" required>
+  </div>
+  <div class="mb-3">
+    <label for="author" class="form-label">Author</label>
+    <input type="text" class="form-control" id="author" name="author" value="{{ book.author }}" required>
+  </div>
+  <div class="mb-3">
+    <label for="isbn" class="form-label">ISBN</label>
+    <input type="text" class="form-control" id="isbn" name="isbn" value="{{ book.isbn }}" required>
+  </div>
+  <div class="mb-3">
+    <label for="publication_year" class="form-label">Publication Year</label>
+    <input type="number" class="form-control" id="publication_year" name="publication_year"
+      value="{{ book.publication_year }}" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Update Book</button>
+  <a href="{{ url_for('list_books') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
